@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Language Recognition</title>
+  <meta name="description" content="Real-time ASL fingerspelling and word signs to text and speech, in the browser (MediaPipe + CNN).">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Sign Language Recognition</h1>
+    <div class="modes" role="tablist">
+      <button id="modeSpell" class="mode active" role="tab">Letters <kbd>M</kbd></button>
+      <button id="modeWords" class="mode" role="tab">Words <kbd>M</kbd></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <canvas id="view"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="status">Everything runs on your device. The camera picture never leaves this page.</p>
+        <button id="start" class="primary" disabled>Loading models…</button>
+      </div>
+      <div class="hud top">
+        <div id="label" class="label">–</div>
+        <div class="bars">
+          <div class="bar"><span>confidence</span><div class="track"><div id="conf" class="fill"></div></div><b id="confPct"></b></div>
+          <div class="bar"><span id="holdName">hold</span><div class="track"><div id="hold" class="fill hold"></div></div></div>
+        </div>
+        <div id="fps" class="fps"></div>
+      </div>
+      <ol id="top3" class="top3"></ol>
+    </section>
+
+    <section class="sentence">
+      <div id="text" class="text"><span class="caret">_</span></div>
+      <div class="controls">
+        <button id="speak">Speak <kbd>S</kbd></button>
+        <button id="auto" class="on">Auto-speak on <kbd>A</kbd></button>
+        <button id="space">Space <kbd>␣</kbd></button>
+        <button id="back">Delete <kbd>⌫</kbd></button>
+        <button id="clear">Clear <kbd>C</kbd></button>
+      </div>
+    </section>
+
+    <details class="help">
+      <summary>How to use</summary>
+      <p><b>Letters:</b> hold an ASL letter still until the hold bar fills. Lower your hand briefly
+        to repeat a letter (the LL in HELLO). The signs for <i>space</i> and <i>del</i> work too.</p>
+      <p><b>Words:</b> sit back so your head, shoulders and hands are in view. Make one sign, then
+        lower your hands. The word is added when your hands leave the picture.</p>
+      <ul id="wordList" class="words"></ul>
+    </details>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -48,7 +48,7 @@ SEED = 42
 
 # Real-time recognition
 CONFIDENCE_THRESHOLD = 0.70
-HOLD_SECONDS = 0.4           # how long a sign must stay the top prediction before it is typed
+HOLD_SECONDS = 2.4           # how long a sign must stay the top prediction before it is typed
 USE_LANDMARK_MODEL = True    # False = use the image CNN (models/sign_cnn.keras) instead
 CAMERA_INDEX = 0
 
